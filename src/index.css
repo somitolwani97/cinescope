@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --cinema-bg: #09090b;
+    --cinema-surface: #111115;
+    --cinema-elevated: #18181f;
+    --cinema-red: #e50914;
+    --cinema-gold: #e5a93c;
+    --cinema-text: #f4f4f5;
+    --cinema-muted: #a1a1aa;
+  }
+
+  html {
+    background-color: var(--cinema-bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cinema-bg);
+    color: var(--cinema-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  select option {
+    background-color: #14141b;
+    color: #f4f4f5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e5a93c;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .cinema-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .glass-surface {
+    @apply border border-white/[0.08] bg-cinema-surface/80 backdrop-blur-xl;
+  }
+
+  .glass-pill {
+    @apply border border-white/[0.1] bg-white/[0.05] backdrop-blur-md;
+  }
+
+  .cinema-input {
+    @apply w-full rounded-xl border border-white/[0.1] bg-cinema-elevated/80 px-4 py-2.5 text-sm text-cinema-text placeholder:text-cinema-subtle transition-colors duration-200 hover:border-white/[0.2] focus:border-cinema-gold/70 focus:bg-cinema-elevated focus:outline-none;
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: #16161d;
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.055) 50%,
+      transparent 100%
+    );
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient-cinema {
+    background: linear-gradient(120deg, #ffffff 0%, #f4f4f5 50%, #e5a93c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Custom dark cinema scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272731;
+  border-radius: 999px;
+  border: 2px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f4e;
+}
